@@ -1,17 +1,79 @@
 cff-version: 1.2.0
-message: "If you use this reference reconstruction, please cite it as below."
+message: "If you use this software reconstruction or build on the disparity-based deblurring method, please cite the 2013 journal article below."
 title: "Disparity-based Space-Variant Image Deblurring"
 type: software
 authors:
   - family-names: Jeon
     given-names: Hyeon Sang
-version: 0.1.0
-date-released: 2026-07-15
+version: "0.1.0"
+date-released: "2026-07-15"
 license: MIT
 repository-code: "https://github.com/hyeonsangjeon/disparity-based-space-vagriant-image-deblurring"
-abstract: "A modern reference reconstruction of a disparity-guided, regional space-variant image deblurring pipeline."
+url: "https://hyeonsangjeon.github.io/disparity-based-space-vagriant-image-deblurring/"
+abstract: "A deterministic, MIT-licensed 2026 Python reference reconstruction (with optional C++17 and CUDA/cuFFT deconvolution backends) of the 2013 disparity-guided, regional space-variant image deblurring pipeline."
+keywords:
+  - image deblurring
+  - space-variant deblurring
+  - disparity
+  - image segmentation
+  - point spread function
+  - deconvolution
+  - graph-cut
+  - total variation
+  - computational photography
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Je
+      given-names: Changsoo
+      affiliation: "Department of Electronic Engineering, Sogang University"
+    - family-names: Jeon
+      given-names: Hyeon Sang
+      affiliation: "Department of Electronic Engineering, Sogang University; SK C&C"
+    - family-names: Son
+      given-names: Chang-Hwan
+      affiliation: "Department of Electronic Engineering, Sogang University"
+    - family-names: Park
+      given-names: Hyung-Min
+      affiliation: "Department of Electronic Engineering, Sogang University"
+  title: "Disparity-based space-variant image deblurring"
+  journal: "Signal Processing: Image Communication"
+  volume: 28
+  issue: 7
+  start: 792
+  end: 808
+  year: 2013
+  month: 8
+  doi: "10.1016/j.image.2013.04.005"
+  issn: "0923-5965"
+  publisher:
+    name: "Elsevier"
 references:
-  - type: generic
-    title: "Disparity-Based Space-Variant Image Deblurring"
+  - type: article
+    authors:
+      - family-names: Je
+        given-names: Changsoo
+        affiliation: "Department of Electronic Engineering, Sogang University"
+      - family-names: Jeon
+        given-names: Hyeon Sang
+        affiliation: "Department of Electronic Engineering, Sogang University; SK C&C"
+      - family-names: Son
+        given-names: Chang-Hwan
+        affiliation: "Department of Electronic Engineering, Sogang University"
+      - family-names: Park
+        given-names: Hyung-Min
+        affiliation: "Department of Electronic Engineering, Sogang University"
+    title: "Disparity-based space-variant image deblurring"
+    journal: "Signal Processing: Image Communication"
+    volume: 28
+    issue: 7
+    start: 792
+    end: 808
     year: 2013
+    month: 8
+    doi: "10.1016/j.image.2013.04.005"
+    issn: "0923-5965"
+    publisher:
+      name: "Elsevier"
     url: "https://github.com/hyeonsangjeon/disparity-based-space-vagriant-image-deblurring/blob/master/Disparity_Based_Space_Variant_Image_Deblurring.pdf"
+    notes: "Author-archived PDF of the published 2013 journal article preserved in this repository."

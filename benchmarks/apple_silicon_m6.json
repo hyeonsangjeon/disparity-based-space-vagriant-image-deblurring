@@ -1,0 +1,721 @@
+{
+  "schema_version": 1,
+  "measured_at_utc": "2026-12-01T13:42:23Z",
+  "host": {
+    "chip": "Apple M6",
+    "architecture": "arm64",
+    "os": "macOS 27.0.1",
+    "os_version": "27.0.1",
+    "os_build": "26A434",
+    "cpu_cores": 12,
+    "ram_gb": 24,
+    "python_version": "3.11.17",
+    "compiler_version": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+    "numpy_version": "2.4.6",
+    "scipy_version": "1.17.1",
+    "opencv_version": "4.13.0"
+  },
+  "backend_status": {
+    "numpy": true,
+    "native-cpp": true,
+    "cuda": false
+  },
+  "backends": {
+    "numpy": {
+      "status": "measured",
+      "available": true,
+      "implementation": "NumPy 2.4.6 pocketfft (float64)"
+    },
+    "native-cpp": {
+      "status": "measured",
+      "available": true,
+      "implementation": {
+        "name": "portable-cpp17",
+        "fft": "radix-2/Bluestein",
+        "supports_rectangular": true,
+        "precision": "float64"
+      }
+    },
+    "cuda": {
+      "status": "not_measured_on_host",
+      "reason": "No NVIDIA GPU / CUDA runtime on Apple Silicon host"
+    },
+    "metal": {
+      "status": "not_implemented",
+      "reason": "Repository provides numpy, native-cpp (CPU C++17), and optional cuda (CuPy) backends only"
+    }
+  },
+  "methodology": {
+    "timer": "time.perf_counter",
+    "kernel_seed": 20260715,
+    "kernel_warmup": 1,
+    "kernel_repeats": 5,
+    "pipeline_warmup": 1,
+    "pipeline_repeats": 3,
+    "privacy": {
+      "usernames_or_home_paths_recorded": false,
+      "temporary_outputs_cleaned": true
+    }
+  },
+  "kernel_benchmarks": [
+    {
+      "id": "256x256_pow2_unpadded",
+      "shape": [
+        256,
+        256,
+        3
+      ],
+      "kernel_size": 15,
+      "beta_max": 8.0,
+      "data_weight": 160.0,
+      "boundary_padding": 0,
+      "effective_boundary_padding": 0,
+      "effective_fft_shape": [
+        256,
+        256
+      ],
+      "fft_is_power_of_two": true,
+      "note": "Power-of-two FFT domain without reflection padding.",
+      "backends": {
+        "numpy": {
+          "median_seconds": 0.0301857921294868,
+          "min_seconds": 0.03005624981597066,
+          "max_seconds": 0.032818540930747986,
+          "runs_seconds": [
+            0.03197333309799433,
+            0.03005624981597066,
+            0.0301857921294868,
+            0.032818540930747986,
+            0.030159916263073683
+          ],
+          "max_abs_error_vs_numpy": 0.0
+        },
+        "native-cpp": {
+          "median_seconds": 0.02086120843887329,
+          "min_seconds": 0.020463624969124794,
+          "max_seconds": 0.020980458706617355,
+          "runs_seconds": [
+            0.020905917044728994,
+            0.020701250061392784,
+            0.020463624969124794,
+            0.02086120843887329,
+            0.020980458706617355
+          ],
+          "max_abs_error_vs_numpy": 2.19824158875781e-14
+        }
+      },
+      "native_cpp_speedup_vs_numpy": 1.4469819530319177
+    },
+    {
+      "id": "512x512_pow2_unpadded",
+      "shape": [
+        512,
+        512,
+        3
+      ],
+      "kernel_size": 17,
+      "beta_max": 8.0,
+      "data_weight": 160.0,
+      "boundary_padding": 0,
+      "effective_boundary_padding": 0,
+      "effective_fft_shape": [
+        512,
+        512
+      ],
+      "fft_is_power_of_two": true,
+      "note": "Power-of-two FFT domain without reflection padding.",
+      "backends": {
+        "numpy": {
+          "median_seconds": 0.1599646252579987,
+          "min_seconds": 0.15733641711995006,
+          "max_seconds": 0.1741446671076119,
+          "runs_seconds": [
+            0.1599646252579987,
+            0.1741446671076119,
+            0.15929170791059732,
+            0.16123970923945308,
+            0.15733641711995006
+          ],
+          "max_abs_error_vs_numpy": 0.0
+        },
+        "native-cpp": {
+          "median_seconds": 0.09541595820337534,
+          "min_seconds": 0.09404150024056435,
+          "max_seconds": 0.09675054112449288,
+          "runs_seconds": [
+            0.09553458262234926,
+            0.09440220892429352,
+            0.09675054112449288,
+            0.09541595820337534,
+            0.09404150024056435
+          ],
+          "max_abs_error_vs_numpy": 4.9960036108132044e-14
+        }
+      },
+      "native_cpp_speedup_vs_numpy": 1.6764976034411396
+    },
+    {
+      "id": "512x396_rect_default_pad",
+      "shape": [
+        512,
+        396,
+        3
+      ],
+      "kernel_size": 15,
+      "beta_max": 8.0,
+      "data_weight": 160.0,
+      "boundary_padding": null,
+      "effective_boundary_padding": 14,
+      "effective_fft_shape": [
+        540,
+        424
+      ],
+      "fft_is_power_of_two": false,
+      "note": "Rectangular frame with default reflection padding (kernel_size - 1 per side).",
+      "backends": {
+        "numpy": {
+          "median_seconds": 0.14537008292973042,
+          "min_seconds": 0.1448396248742938,
+          "max_seconds": 0.14786916691809893,
+          "runs_seconds": [
+            0.1459332499653101,
+            0.1448396248742938,
+            0.14506500028073788,
+            0.14786916691809893,
+            0.14537008292973042
+          ],
+          "max_abs_error_vs_numpy": 0.0
+        },
+        "native-cpp": {
+          "median_seconds": 0.4488019170239568,
+          "min_seconds": 0.44552604062482715,
+          "max_seconds": 0.4545164997689426,
+          "runs_seconds": [
+            0.4484125003218651,
+            0.453146708663553,
+            0.4545164997689426,
+            0.4488019170239568,
+            0.44552604062482715
+          ],
+          "max_abs_error_vs_numpy": 3.5543790133374387e-13
+        }
+      },
+      "native_cpp_speedup_vs_numpy": 0.32390700087399726
+    },
+    {
+      "id": "512x768_rect_default_pad",
+      "shape": [
+        512,
+        768,
+        3
+      ],
+      "kernel_size": 17,
+      "beta_max": 8.0,
+      "data_weight": 160.0,
+      "boundary_padding": null,
+      "effective_boundary_padding": 16,
+      "effective_fft_shape": [
+        544,
+        800
+      ],
+      "fft_is_power_of_two": false,
+      "note": "Rectangular frame with default reflection padding (kernel_size - 1 per side).",
+      "backends": {
+        "numpy": {
+          "median_seconds": 0.27895400021225214,
+          "min_seconds": 0.2744912919588387,
+          "max_seconds": 0.292086707893759,
+          "runs_seconds": [
+            0.2761764167807996,
+            0.292086707893759,
+            0.27944920817390084,
+            0.2744912919588387,
+            0.27895400021225214
+          ],
+          "max_abs_error_vs_numpy": 0.0
+        },
+        "native-cpp": {
+          "median_seconds": 0.910566917154938,
+          "min_seconds": 0.9008306250907481,
+          "max_seconds": 0.9542477079667151,
+          "runs_seconds": [
+            0.910566917154938,
+            0.9542477079667151,
+            0.9083055825904012,
+            0.9008306250907481,
+            0.9142160839401186
+          ],
+          "max_abs_error_vs_numpy": 5.30075983107281e-13
+        }
+      },
+      "native_cpp_speedup_vs_numpy": 0.3063520044016563
+    }
+  ],
+  "pipeline_benchmarks": [
+    {
+      "id": "gopro-flower",
+      "shape": [
+        216,
+        384,
+        3
+      ],
+      "input_files": {
+        "blurred": "benchmarks/public-assets/gopro-flower/blurred.png",
+        "noisy": "benchmarks/public-assets/gopro-flower/noisy.png"
+      },
+      "config_source": "showcase/benchmark/gopro-flower/run.json",
+      "kernel_size": 15,
+      "beta_max": 24.0,
+      "data_weight": 160.0,
+      "boundary_padding": null,
+      "effective_boundary_padding": 14,
+      "effective_fft_shape": [
+        244,
+        412
+      ],
+      "fft_is_power_of_two": false,
+      "regions_count": 1,
+      "unique_kernels_count": 1,
+      "process": {
+        "description": "In-memory DisparityDeblurPipeline.process() (apples-to-apples with BenchmarkRunner runtime_seconds).",
+        "backends": {
+          "numpy": {
+            "median_seconds": 0.25665450002998114,
+            "min_seconds": 0.25512145878747106,
+            "max_seconds": 0.257254040800035,
+            "runs_seconds": [
+              0.25512145878747106,
+              0.25665450002998114,
+              0.257254040800035
+            ],
+            "deconvolved_max_abs_error_vs_numpy": 0.0,
+            "restored_max_abs_error_vs_numpy": 0.0
+          },
+          "native-cpp": {
+            "median_seconds": 0.3117672079242766,
+            "min_seconds": 0.3100612089037895,
+            "max_seconds": 0.3192581250332296,
+            "runs_seconds": [
+              0.3192581250332296,
+              0.3100612089037895,
+              0.3117672079242766
+            ],
+            "deconvolved_max_abs_error_vs_numpy": 1.2398415627501436e-13,
+            "restored_max_abs_error_vs_numpy": 0.0
+          }
+        },
+        "native_cpp_speedup_vs_numpy": 0.8232248084677287
+      },
+      "run_pipeline": {
+        "description": "Full end-to-end run_pipeline() including PNG load, restoration, and full artifact export to a cleaned temporary directory.",
+        "backends": {
+          "numpy": {
+            "median_seconds": 0.28812200017273426,
+            "min_seconds": 0.27595866611227393,
+            "max_seconds": 0.304170333314687,
+            "runs_seconds": [
+              0.28812200017273426,
+              0.304170333314687,
+              0.27595866611227393
+            ],
+            "restored_png_max_abs_error_vs_numpy": 0.0,
+            "restored_png_max_uint8_diff_vs_numpy": 0
+          },
+          "native-cpp": {
+            "median_seconds": 0.34089899994432926,
+            "min_seconds": 0.3322212500497699,
+            "max_seconds": 0.34457483422011137,
+            "runs_seconds": [
+              0.34457483422011137,
+              0.34089899994432926,
+              0.3322212500497699
+            ],
+            "restored_png_max_abs_error_vs_numpy": 0.0,
+            "restored_png_max_uint8_diff_vs_numpy": 0
+          }
+        },
+        "native_cpp_speedup_vs_numpy": 0.8451828847247608
+      },
+      "parity": {
+        "deconvolved_max_abs_error_vs_numpy": 1.2398415627501436e-13,
+        "restored_max_abs_error_vs_numpy": 0.0,
+        "restored_png_max_abs_error_vs_numpy": 0.0,
+        "restored_png_max_uint8_diff_vs_numpy": 0,
+        "restored_png_max_uint8_diff_vs_showcase_numpy": 0,
+        "restored_png_max_uint8_diff_vs_showcase_native_cpp": 0
+      }
+    },
+    {
+      "id": "01_df2_object_motion",
+      "shape": [
+        512,
+        512,
+        3
+      ],
+      "input_files": {
+        "blurred": "benchmarks/public-assets/01_df2_object_motion/blurred.png",
+        "noisy": "benchmarks/public-assets/01_df2_object_motion/noisy.png"
+      },
+      "config_source": "showcase/benchmark/01_df2_object_motion/run.json",
+      "kernel_size": 15,
+      "beta_max": 24.0,
+      "data_weight": 345.0,
+      "boundary_padding": null,
+      "effective_boundary_padding": 14,
+      "effective_fft_shape": [
+        540,
+        540
+      ],
+      "fft_is_power_of_two": false,
+      "regions_count": 2,
+      "unique_kernels_count": 2,
+      "process": {
+        "description": "In-memory DisparityDeblurPipeline.process() (apples-to-apples with BenchmarkRunner runtime_seconds).",
+        "backends": {
+          "numpy": {
+            "median_seconds": 0.990344624966383,
+            "min_seconds": 0.9876227090135217,
+            "max_seconds": 1.009475375059992,
+            "runs_seconds": [
+              1.009475375059992,
+              0.9876227090135217,
+              0.990344624966383
+            ],
+            "deconvolved_max_abs_error_vs_numpy": 0.0,
+            "restored_max_abs_error_vs_numpy": 0.0
+          },
+          "native-cpp": {
+            "median_seconds": 2.287413959391415,
+            "min_seconds": 2.2808135002851486,
+            "max_seconds": 2.383656583260745,
+            "runs_seconds": [
+              2.287413959391415,
+              2.383656583260745,
+              2.2808135002851486
+            ],
+            "deconvolved_max_abs_error_vs_numpy": 1.9950707752514063e-13,
+            "restored_max_abs_error_vs_numpy": 0.0
+          }
+        },
+        "native_cpp_speedup_vs_numpy": 0.43295382582603115
+      },
+      "run_pipeline": {
+        "description": "Full end-to-end run_pipeline() including PNG load, restoration, and full artifact export to a cleaned temporary directory.",
+        "backends": {
+          "numpy": {
+            "median_seconds": 1.1040899995714426,
+            "min_seconds": 1.0689015840180218,
+            "max_seconds": 1.1315092500299215,
+            "runs_seconds": [
+              1.1315092500299215,
+              1.0689015840180218,
+              1.1040899995714426
+            ],
+            "restored_png_max_abs_error_vs_numpy": 0.0,
+            "restored_png_max_uint8_diff_vs_numpy": 0
+          },
+          "native-cpp": {
+            "median_seconds": 2.3633118751458824,
+            "min_seconds": 2.358672915957868,
+            "max_seconds": 2.3766350829973817,
+            "runs_seconds": [
+              2.3766350829973817,
+              2.3633118751458824,
+              2.358672915957868
+            ],
+            "restored_png_max_abs_error_vs_numpy": 0.0,
+            "restored_png_max_uint8_diff_vs_numpy": 0
+          }
+        },
+        "native_cpp_speedup_vs_numpy": 0.4671791358486232
+      },
+      "parity": {
+        "deconvolved_max_abs_error_vs_numpy": 1.9950707752514063e-13,
+        "restored_max_abs_error_vs_numpy": 0.0,
+        "restored_png_max_abs_error_vs_numpy": 0.0,
+        "restored_png_max_uint8_diff_vs_numpy": 0,
+        "restored_png_max_uint8_diff_vs_showcase_numpy": 0,
+        "restored_png_max_uint8_diff_vs_showcase_native_cpp": 0
+      }
+    },
+    {
+      "id": "02_building_low_light",
+      "shape": [
+        396,
+        512,
+        3
+      ],
+      "input_files": {
+        "blurred": "benchmarks/public-assets/02_building_low_light/blurred.png",
+        "noisy": "benchmarks/public-assets/02_building_low_light/noisy.png"
+      },
+      "config_source": "showcase/benchmark/02_building_low_light/run.json",
+      "kernel_size": 15,
+      "beta_max": 24.0,
+      "data_weight": 345.0,
+      "boundary_padding": null,
+      "effective_boundary_padding": 14,
+      "effective_fft_shape": [
+        424,
+        540
+      ],
+      "fft_is_power_of_two": false,
+      "regions_count": 1,
+      "unique_kernels_count": 1,
+      "process": {
+        "description": "In-memory DisparityDeblurPipeline.process() (apples-to-apples with BenchmarkRunner runtime_seconds).",
+        "backends": {
+          "numpy": {
+            "median_seconds": 0.42260716669261456,
+            "min_seconds": 0.4030207497999072,
+            "max_seconds": 0.4390440001152456,
+            "runs_seconds": [
+              0.4030207497999072,
+              0.4390440001152456,
+              0.42260716669261456
+            ],
+            "deconvolved_max_abs_error_vs_numpy": 0.0,
+            "restored_max_abs_error_vs_numpy": 0.0
+          },
+          "native-cpp": {
+            "median_seconds": 0.7721343338489532,
+            "min_seconds": 0.7636722498573363,
+            "max_seconds": 0.7799454578198493,
+            "runs_seconds": [
+              0.7799454578198493,
+              0.7721343338489532,
+              0.7636722498573363
+            ],
+            "deconvolved_max_abs_error_vs_numpy": 1.376676550535194e-13,
+            "restored_max_abs_error_vs_numpy": 1.4551915228366852e-11
+          }
+        },
+        "native_cpp_speedup_vs_numpy": 0.5473233712921332
+      },
+      "run_pipeline": {
+        "description": "Full end-to-end run_pipeline() including PNG load, restoration, and full artifact export to a cleaned temporary directory.",
+        "backends": {
+          "numpy": {
+            "median_seconds": 0.463105124887079,
+            "min_seconds": 0.45690249977633357,
+            "max_seconds": 0.4683808754198253,
+            "runs_seconds": [
+              0.4683808754198253,
+              0.45690249977633357,
+              0.463105124887079
+            ],
+            "restored_png_max_abs_error_vs_numpy": 0.0,
+            "restored_png_max_uint8_diff_vs_numpy": 0
+          },
+          "native-cpp": {
+            "median_seconds": 0.8230145000852644,
+            "min_seconds": 0.8181252079084516,
+            "max_seconds": 0.8524664170108736,
+            "runs_seconds": [
+              0.8181252079084516,
+              0.8230145000852644,
+              0.8524664170108736
+            ],
+            "restored_png_max_abs_error_vs_numpy": 0.0,
+            "restored_png_max_uint8_diff_vs_numpy": 0
+          }
+        },
+        "native_cpp_speedup_vs_numpy": 0.5626937615790503
+      },
+      "parity": {
+        "deconvolved_max_abs_error_vs_numpy": 1.376676550535194e-13,
+        "restored_max_abs_error_vs_numpy": 1.4551915228366852e-11,
+        "restored_png_max_abs_error_vs_numpy": 0.0,
+        "restored_png_max_uint8_diff_vs_numpy": 0,
+        "restored_png_max_uint8_diff_vs_showcase_numpy": 0,
+        "restored_png_max_uint8_diff_vs_showcase_native_cpp": 0
+      }
+    },
+    {
+      "id": "05_new1_parking",
+      "shape": [
+        512,
+        512,
+        3
+      ],
+      "input_files": {
+        "blurred": "benchmarks/public-assets/05_new1_parking/blurred.png",
+        "noisy": "benchmarks/public-assets/05_new1_parking/noisy.png"
+      },
+      "config_source": "showcase/benchmark/05_new1_parking/run.json",
+      "kernel_size": 15,
+      "beta_max": 24.0,
+      "data_weight": 345.0,
+      "boundary_padding": null,
+      "effective_boundary_padding": 14,
+      "effective_fft_shape": [
+        540,
+        540
+      ],
+      "fft_is_power_of_two": false,
+      "regions_count": 4,
+      "unique_kernels_count": 1,
+      "process": {
+        "description": "In-memory DisparityDeblurPipeline.process() (apples-to-apples with BenchmarkRunner runtime_seconds).",
+        "backends": {
+          "numpy": {
+            "median_seconds": 0.9061892908066511,
+            "min_seconds": 0.8958471668884158,
+            "max_seconds": 1.0449500000104308,
+            "runs_seconds": [
+              1.0449500000104308,
+              0.8958471668884158,
+              0.9061892908066511
+            ],
+            "deconvolved_max_abs_error_vs_numpy": 0.0,
+            "restored_max_abs_error_vs_numpy": 0.0
+          },
+          "native-cpp": {
+            "median_seconds": 1.5681801247410476,
+            "min_seconds": 1.551577958278358,
+            "max_seconds": 1.5740290423855186,
+            "runs_seconds": [
+              1.551577958278358,
+              1.5740290423855186,
+              1.5681801247410476
+            ],
+            "deconvolved_max_abs_error_vs_numpy": 2.9409807922320397e-13,
+            "restored_max_abs_error_vs_numpy": 0.0
+          }
+        },
+        "native_cpp_speedup_vs_numpy": 0.5778604616330598
+      },
+      "run_pipeline": {
+        "description": "Full end-to-end run_pipeline() including PNG load, restoration, and full artifact export to a cleaned temporary directory.",
+        "backends": {
+          "numpy": {
+            "median_seconds": 0.9867552081122994,
+            "min_seconds": 0.9303494999185205,
+            "max_seconds": 0.9910152079537511,
+            "runs_seconds": [
+              0.9867552081122994,
+              0.9303494999185205,
+              0.9910152079537511
+            ],
+            "restored_png_max_abs_error_vs_numpy": 0.0,
+            "restored_png_max_uint8_diff_vs_numpy": 0
+          },
+          "native-cpp": {
+            "median_seconds": 1.6813686657696962,
+            "min_seconds": 1.6290595000609756,
+            "max_seconds": 1.6831508330069482,
+            "runs_seconds": [
+              1.6831508330069482,
+              1.6290595000609756,
+              1.6813686657696962
+            ],
+            "restored_png_max_abs_error_vs_numpy": 0.0,
+            "restored_png_max_uint8_diff_vs_numpy": 0
+          }
+        },
+        "native_cpp_speedup_vs_numpy": 0.5868761730852068
+      },
+      "parity": {
+        "deconvolved_max_abs_error_vs_numpy": 2.9409807922320397e-13,
+        "restored_max_abs_error_vs_numpy": 0.0,
+        "restored_png_max_abs_error_vs_numpy": 0.0,
+        "restored_png_max_uint8_diff_vs_numpy": 0,
+        "restored_png_max_uint8_diff_vs_showcase_numpy": 0,
+        "restored_png_max_uint8_diff_vs_showcase_native_cpp": 0
+      }
+    }
+  ],
+  "committed_baseline_2026_07_15": {
+    "source_files": [
+      "showcase/benchmark/benchmark.json",
+      "showcase/benchmark/SUMMARY.md"
+    ],
+    "recorded_date": "2026-07-15",
+    "hardware_recorded": false,
+    "measurement_scope": "Single-run in-memory DisparityDeblurPipeline.process() runtime recorded by BenchmarkRunner._run_dataset on an unrecorded host.",
+    "datasets": [
+      {
+        "id": "gopro-flower",
+        "objective_type": "reference",
+        "output_size": {
+          "height": 216,
+          "width": 384
+        },
+        "backend": "numpy",
+        "runtime_seconds": 0.5831305829924531,
+        "summary_runtime_seconds": 0.583,
+        "metrics": {
+          "artifact_penalty": 0.004149787808641976,
+          "edge_fidelity": 0.843063539088625,
+          "objective": 0.6946034376860574,
+          "psnr": 25.370464308965957,
+          "reference_available": true,
+          "ssim": 0.8815889606761327
+        },
+        "baseline_metrics": {
+          "artifact_penalty": 0.00205761316872428,
+          "edge_fidelity": 0.8992597472236692,
+          "psnr": 28.33111656301864,
+          "ssim": 0.9319467428956557
+        }
+      },
+      {
+        "id": "01_df2_object_motion",
+        "objective_type": "no-reference-proxy",
+        "output_size": {
+          "height": 512,
+          "width": 512
+        },
+        "backend": "numpy",
+        "runtime_seconds": 2.4469883340061642,
+        "summary_runtime_seconds": 2.447,
+        "metrics": {
+          "artifact_penalty": 0.004873148600260417,
+          "detail_gain": 0.09271851067076808,
+          "deviation_from_blurred": 0.020245223912771476,
+          "objective": 0.6326494976264567,
+          "reference_available": false
+        },
+        "baseline_metrics": null
+      },
+      {
+        "id": "02_building_low_light",
+        "objective_type": "no-reference-proxy",
+        "output_size": {
+          "height": 396,
+          "width": 512
+        },
+        "backend": "numpy",
+        "runtime_seconds": 0.9476369170006365,
+        "summary_runtime_seconds": 0.948,
+        "metrics": {
+          "artifact_penalty": 0.020238846801346803,
+          "detail_gain": 0.1140054268025831,
+          "deviation_from_blurred": 0.02351696192054868,
+          "objective": 0.6409037449551481,
+          "reference_available": false
+        },
+        "baseline_metrics": null
+      },
+      {
+        "id": "05_new1_parking",
+        "objective_type": "no-reference-proxy",
+        "output_size": {
+          "height": 512,
+          "width": 512
+        },
+        "backend": "numpy",
+        "runtime_seconds": 2.10159824998118,
+        "summary_runtime_seconds": 2.102,
+        "metrics": {
+          "artifact_penalty": 0.0024884541829427085,
+          "detail_gain": 0.044574796877946965,
+          "deviation_from_blurred": 0.038128077189375616,
+          "objective": 0.7079960293250351,
+          "reference_available": false
+        },
+        "baseline_metrics": null
+      }
+    ]
+  }
+}
