@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Public benchmark gallery for a modern disparity-guided space-variant image deblurring reference reconstruction.">
     <title>Disparity-based Space-Variant Image Deblurring</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310151c'/%3E%3Cpath d='M16 4v24' stroke='%2368d6a5' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2310151c' stroke='%238eb9ff' stroke-width='2'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="styles.css">
     <script src="gallery.js" defer></script>
   </head>
@@ -13,11 +14,187 @@
       <p class="eyebrow">2013 paper record · 2026 reference reconstruction</p>
       <h1>Blurred + noisy <span aria-hidden="true">→</span> restored</h1>
       <p class="lede">
-        A framework-free gallery for the preserved paper archive and a disparity-guided
-        regional restoration reference implementation. Each comparison is ordered blurred,
-        noisy auxiliary, restored, then optional reference.
+        A framework-free gallery and interactive comparison workbench for the preserved
+        2013 paper archive and its deterministic, physics-based disparity-guided
+        space-variant deblurring reconstruction.
       </p>
-      <p class="fine-print">Click an image, or focus it and press Enter, to enlarge it.</p>
+
+      <section class="compare-showcase" aria-labelledby="compare-heading">
+        <div class="compare-header">
+          <div>
+            <h2 id="compare-heading">Interactive before / after inspector</h2>
+            <p class="compare-subtitle">
+              Drag the divider, use Left/Right keys (Shift for 10% steps), hover to magnify,
+              or click a numbered detail pin to inspect zero-hallucination recovery.
+            </p>
+          </div>
+          <div class="compare-scene-tabs" role="tablist" aria-label="Benchmark scenes">
+            <button type="button" role="tab" class="scene-tab is-active" data-scene="05_new1_parking" aria-selected="true">
+              <span class="scene-tab-title">Parking (33 / B2)</span>
+              <span class="scene-tab-meta">512×512</span>
+            </button>
+            <button type="button" role="tab" class="scene-tab" data-scene="mat3-living-room" aria-selected="false">
+              <span class="scene-tab-title">Living Room (Mat3)</span>
+              <span class="scene-tab-meta">512×512</span>
+            </button>
+            <button type="button" role="tab" class="scene-tab" data-scene="02_building_low_light" aria-selected="false">
+              <span class="scene-tab-title">Low-Light Building</span>
+              <span class="scene-tab-meta">512×396</span>
+            </button>
+            <button type="button" role="tab" class="scene-tab" data-scene="01_df2_object_motion" aria-selected="false">
+              <span class="scene-tab-title">Object Motion (DF2)</span>
+              <span class="scene-tab-meta">512×512</span>
+            </button>
+            <button type="button" role="tab" class="scene-tab" data-scene="gopro-flower" aria-selected="false">
+              <span class="scene-tab-title">GoPro Flower (Ref)</span>
+              <span class="scene-tab-meta">384×216</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="compare-workspace">
+          <div class="compare-primary">
+            <div
+              class="compare-stage"
+              data-compare-stage
+              style="--split: 50%; --loupe-x: 45%; --loupe-y: 31%; aspect-ratio: 512 / 512;"
+            >
+              <img
+                class="compare-img compare-img-after"
+                data-compare-after
+                src="assets/slider/05_new1_parking/result.webp"
+                alt="Parking (33 / B2): Restored output"
+                width="512"
+                height="512"
+                draggable="false"
+              >
+              <div class="compare-before-clip" data-compare-clip>
+                <img
+                  class="compare-img compare-img-before"
+                  data-compare-before
+                  src="assets/slider/05_new1_parking/blurred.webp"
+                  alt="Parking (33 / B2): Blurred input"
+                  width="512"
+                  height="512"
+                  draggable="false"
+                >
+              </div>
+
+              <span class="compare-badge compare-badge-before" data-label-before>Before · Blurred</span>
+              <span class="compare-badge compare-badge-after" data-label-after>After · Restored</span>
+
+              <div class="compare-reticle" data-compare-reticle aria-hidden="true"></div>
+
+              <div class="compare-divider" data-compare-divider aria-hidden="true">
+                <span class="compare-handle-knob">
+                  <span aria-hidden="true">‹ ›</span>
+                </span>
+              </div>
+
+              <div class="compare-pins-overlay" data-stage-pins></div>
+            </div>
+
+            <div class="compare-controls-bar">
+              <div class="compare-range-row">
+                <label class="compare-range-label" for="compare-range">
+                  Split <span class="compare-range-value" data-split-readout>50%</span>
+                </label>
+                <input
+                  id="compare-range"
+                  class="compare-range"
+                  type="range"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="50"
+                  aria-label="Before and after comparison split percentage"
+                >
+              </div>
+
+              <div class="compare-pair-row" role="group" aria-label="Comparison image pair">
+                <button type="button" class="pair-btn is-active" data-pair-mode="blurred-result" aria-pressed="true">
+                  Blurred vs Restored
+                </button>
+                <button type="button" class="pair-btn" data-pair-mode="noisy-result" aria-pressed="false">
+                  Noisy Aux vs Restored
+                </button>
+                <button type="button" class="pair-btn" data-pair-mode="result-reference" aria-pressed="false" hidden>
+                  Restored vs Ground Truth
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="compare-sidebar">
+            <div class="compare-meta-card">
+              <div class="compare-meta-head">
+                <h3 class="compare-scene-heading" data-scene-title>Parking (33 / B2)</h3>
+                <span class="compare-dim-pill" data-scene-dims>512 × 512</span>
+              </div>
+              <dl class="compare-metrics-list" data-scene-metrics>
+                <div><dt>Metric</dt><dd>No-reference proxy</dd></div>
+                <div><dt>Objective</dt><dd>0.707996</dd></div>
+              </dl>
+              <p class="compare-disclosure" data-scene-note>
+                Ringing-aware reconstruction: 35% regional restoration plus up to 65%
+                confidence-guided denoised noisy structure; recovers pillar signage "33 / B2"
+                without generative synthesis.
+              </p>
+            </div>
+
+            <div class="loupe-card" data-loupe-card>
+              <div class="loupe-toolbar">
+                <div class="loupe-title-group">
+                  <h3>Dual-view magnifying loupe</h3>
+                  <span class="loupe-coords" data-loupe-coords>x 45% · y 31%</span>
+                </div>
+                <div class="loupe-actions">
+                  <div class="zoom-group" role="group" aria-label="Magnifying loupe zoom level">
+                    <button type="button" class="zoom-btn" data-zoom="0" aria-pressed="false">Off</button>
+                    <button type="button" class="zoom-btn" data-zoom="2" aria-pressed="false">2×</button>
+                    <button type="button" class="zoom-btn is-active" data-zoom="3" aria-pressed="true">3×</button>
+                    <button type="button" class="zoom-btn" data-zoom="4" aria-pressed="false">4×</button>
+                  </div>
+                  <button type="button" class="pin-toggle-btn" data-pin-toggle aria-pressed="false">
+                    Follow cursor
+                  </button>
+                </div>
+              </div>
+
+              <div class="loupe-panes" data-loupe-panes>
+                <figure class="loupe-pane">
+                  <div class="loupe-viewport">
+                    <div class="loupe-img" data-loupe-before role="img" aria-label="Magnified before region"></div>
+                    <span class="loupe-crosshair" aria-hidden="true"></span>
+                  </div>
+                  <figcaption data-loupe-before-label>Before: Blurred</figcaption>
+                </figure>
+                <figure class="loupe-pane">
+                  <div class="loupe-viewport">
+                    <div class="loupe-img" data-loupe-after role="img" aria-label="Magnified after region"></div>
+                    <span class="loupe-crosshair" aria-hidden="true"></span>
+                  </div>
+                  <figcaption data-loupe-after-label>After: Restored</figcaption>
+                </figure>
+              </div>
+              <p class="loupe-off-note" data-loupe-off-note hidden>
+                Magnifying loupe is off. Select 2×, 3×, or 4× — or click any detail callout below — to inspect fine textures side-by-side.
+              </p>
+            </div>
+
+            <div class="callouts-card">
+              <div class="callouts-head">
+                <h3>0-hallucination detail callouts</h3>
+                <span class="callouts-hint">Click to snap loupe &amp; divider</span>
+              </div>
+              <div class="callouts-list" data-callout-chips></div>
+            </div>
+          </div>
+        </div>
+        <p class="sr-only" aria-live="polite" data-compare-live></p>
+      </section>
+
+      <p class="fine-print">Gallery &amp; walkthrough tip: click any static card image below, or focus it and press Enter, to enlarge it in the lightbox.</p>
 
       <section aria-labelledby="status">
         <h2 id="status">What this is</h2>
@@ -63,6 +240,58 @@
             </ol>
             <p class="card-note">Guided noisy-detail fusion is a 2026 enhancement, not a claim about the deleted 2013 code. This reconstruction is not bit-identical to historical outputs.</p>
           </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="tradeoffs">
+        <h2 id="tradeoffs">Why deterministic physics vs generative diffusion</h2>
+        <p class="lede">
+          Zero-hallucination tradeoffs: disparity-guided deconvolution reconstructs only
+          signal supported by the blurred/noisy capture pair rather than synthesizing
+          plausible high-frequency priors from a trained network.
+        </p>
+        <div class="table-scroll">
+          <table class="data-table tradeoffs-table">
+            <thead>
+              <tr>
+                <th scope="col">Dimension</th>
+                <th scope="col">Disparity-guided physics (this reconstruction)</th>
+                <th scope="col">Generative diffusion / learned priors</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Determinism</th>
+                <td>Deterministic for fixed inputs and config on the canonical NumPy backend; identical runs reproduce identical pixels.</td>
+                <td>Stochastic sampling unless seed, scheduler, and inference stack are strictly locked; minor drift across backends/GPUs.</td>
+              </tr>
+              <tr>
+                <th scope="row">Hallucination risk on text / signage</th>
+                <td>Zero semantic hallucination — recovers only frequencies physically present in the capture pair (e.g., "33 / B2", "여기는 3층입니다", "TRIMBACH", "Heineken").</td>
+                <td>Can fabricate readable but factually wrong letters, digits, or micro-textures when heavy blur erases high frequencies.</td>
+              </tr>
+              <tr>
+                <th scope="row">Model weights footprint</th>
+                <td>0 MB trained weights — pure algorithmic pipeline (NumPy/SciPy/OpenCV with optional C++17 or CuPy/cuFFT deconvolution).</td>
+                <td>Hundreds of MB to multi-GB pretrained weights plus deep-learning framework runtime dependencies.</td>
+              </tr>
+              <tr>
+                <th scope="row">Compute requirements</th>
+                <td>Runs on commodity CPUs in seconds for web-scale frames; optional C++17 or CUDA acceleration without requiring a GPU.</td>
+                <td>Typically requires a dedicated GPU with substantial VRAM for multi-step iterative denoising inference.</td>
+              </tr>
+              <tr>
+                <th scope="row">Input requirement</th>
+                <td>Requires a paired blurred long-exposure frame plus a short-exposure noisy auxiliary frame (two captures).</td>
+                <td>Operates from a single blurred photograph without an auxiliary short-exposure capture.</td>
+              </tr>
+              <tr>
+                <th scope="row">Primary failure modes</th>
+                <td>Deconvolution ringing near sharp step edges, disparity/PSF boundary errors, and fast independent object motion (disclosed via artifact metrics and confidence-guided blending).</td>
+                <td>Invented textures or glyphs, over-smoothed detail, and domain shift on unfamiliar optics or extreme low-light noise.</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
@@ -168,6 +397,227 @@
           The historical-photograph values are conservative no-reference proxy objectives,
           not PSNR or SSIM.
         </p>
+      </section>
+
+      <section aria-labelledby="benchmarks">
+        <h2 id="benchmarks">Measured performance benchmarks</h2>
+        <p class="lede">
+          Committed canonical NumPy baseline measurements from the 2026-07-15 public
+          showcase manifest alongside hardware-verified backend timings.
+        </p>
+
+        <h3 class="subsection-heading">Committed 2026-07-15 public showcase baseline (canonical NumPy backend)</h3>
+        <div class="table-scroll">
+          <table class="data-table benchmark-table">
+            <thead>
+              <tr>
+                <th scope="col">Dataset</th>
+                <th scope="col">Dimensions</th>
+                <th scope="col">Objective type</th>
+                <th scope="col" class="num">Objective</th>
+                <th scope="col" class="num">Blurred PSNR</th>
+                <th scope="col" class="num">Result PSNR</th>
+                <th scope="col" class="num">Result SSIM</th>
+                <th scope="col" class="num">Runtime (s)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>gopro-flower</code></th>
+                <td>384×216</td>
+                <td>reference-backed</td>
+                <td class="num">0.694603</td>
+                <td class="num">28.331</td>
+                <td class="num">25.370</td>
+                <td class="num">0.8816</td>
+                <td class="num">0.583</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>01_df2_object_motion</code></th>
+                <td>512×512</td>
+                <td>no-reference proxy</td>
+                <td class="num">0.632649</td>
+                <td class="num">N/A</td>
+                <td class="num">N/A</td>
+                <td class="num">N/A</td>
+                <td class="num">2.447</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>02_building_low_light</code></th>
+                <td>512×396</td>
+                <td>no-reference proxy</td>
+                <td class="num">0.640904</td>
+                <td class="num">N/A</td>
+                <td class="num">N/A</td>
+                <td class="num">N/A</td>
+                <td class="num">0.948</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>05_new1_parking</code></th>
+                <td>512×512</td>
+                <td>no-reference proxy</td>
+                <td class="num">0.707996</td>
+                <td class="num">N/A</td>
+                <td class="num">N/A</td>
+                <td class="num">N/A</td>
+                <td class="num">2.102</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="measured-backends-slot">
+          <!-- BENCHMARK_TABLE_START -->
+          <h3 class="subsection-heading">Newly measured Apple Silicon timings (Apple M6 · 2026-12-01)</h3>
+          <p class="fine-print">
+            Measured 2026-12-01 on <strong>Apple M6</strong> (<code>arm64</code>, 12-core CPU,
+            24 GB RAM, macOS 27.0.1, Apple Clang 21.0.0, Python 3.11.17, NumPy 2.4.6
+            <code>pocketfft</code>, SciPy 1.17.1, OpenCV 4.13.0) with
+            <code>time.perf_counter</code>; raw artifact in
+            <a href="https://github.com/hyeonsangjeon/disparity-based-space-vagriant-image-deblurring/blob/master/benchmarks/apple_silicon_m6.json"><code>benchmarks/apple_silicon_m6.json</code></a>.
+            Shown alongside the separate committed 2026-07-15 baseline (hardware unrecorded).
+            <strong>CUDA (CuPy/cuFFT):</strong> Not measured on this host (requires NVIDIA GPU).
+            <strong>Metal:</strong> Not implemented.
+          </p>
+
+          <h4 class="subsection-heading">End-to-end public scenes — Apple M6 <code>process()</code> median (1 warm-up, 3 repeats) vs 2026-07-15 baseline</h4>
+          <div class="table-scroll">
+            <table class="data-table benchmark-table">
+              <thead>
+                <tr>
+                  <th scope="col">Dataset</th>
+                  <th scope="col">Size (H×W) &amp; Padded FFT</th>
+                  <th scope="col" class="num">Regions / PSFs</th>
+                  <th scope="col" class="num">M6 <code>numpy</code> (s)</th>
+                  <th scope="col" class="num">M6 <code>native-cpp</code> (s)</th>
+                  <th scope="col" class="num"><code>native-cpp</code> vs <code>numpy</code></th>
+                  <th scope="col" class="num"><code>max_abs_error</code> (u8 diff)</th>
+                  <th scope="col" class="num">2026-07-15 Baseline <code>numpy</code> (s)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><code>gopro-flower</code></th>
+                  <td>216×384 → 244×412 (non-pow2)</td>
+                  <td class="num">1 / 1</td>
+                  <td class="num">0.257</td>
+                  <td class="num">0.312</td>
+                  <td class="num">0.82×</td>
+                  <td class="num">1.24e-13 (0)</td>
+                  <td class="num">0.583</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>01_df2_object_motion</code></th>
+                  <td>512×512 → 540×540 (non-pow2)</td>
+                  <td class="num">2 / 2</td>
+                  <td class="num">0.990</td>
+                  <td class="num">2.287</td>
+                  <td class="num">0.43×</td>
+                  <td class="num">2.00e-13 (0)</td>
+                  <td class="num">2.447</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>02_building_low_light</code></th>
+                  <td>396×512 → 424×540 (non-pow2)</td>
+                  <td class="num">1 / 1</td>
+                  <td class="num">0.423</td>
+                  <td class="num">0.772</td>
+                  <td class="num">0.55×</td>
+                  <td class="num">1.38e-13 (0)</td>
+                  <td class="num">0.948</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>05_new1_parking</code></th>
+                  <td>512×512 → 540×540 (non-pow2)</td>
+                  <td class="num">4 / 1</td>
+                  <td class="num">0.906</td>
+                  <td class="num">1.568</td>
+                  <td class="num">0.58×</td>
+                  <td class="num">2.94e-13 (0)</td>
+                  <td class="num">2.102</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fine-print">
+            Full I/O <code>run_pipeline()</code> medians on Apple M6 (PNG load + restoration + artifact export):
+            <code>gopro-flower</code> 0.288 s (<code>numpy</code>) vs 0.341 s (<code>native-cpp</code>, 0.85×);
+            <code>01_df2_object_motion</code> 1.104 s vs 2.363 s (0.47×);
+            <code>02_building_low_light</code> 0.463 s vs 0.823 s (0.56×);
+            <code>05_new1_parking</code> 0.987 s vs 1.681 s (0.59×).
+            All four scenes yield 0 uint8 pixel difference across <code>numpy</code>,
+            <code>native-cpp</code>, and the committed showcase PNGs.
+          </p>
+
+          <h4 class="subsection-heading">Isolated TV/L1 deconvolution kernels on Apple M6 (<code>beta_max=8</code>, <code>data_weight=160</code>, seed 20260715, 1 warm-up + 5 repeats)</h4>
+          <div class="table-scroll">
+            <table class="data-table benchmark-table">
+              <thead>
+                <tr>
+                  <th scope="col">Input (H×W×C)</th>
+                  <th scope="col">Kernel &amp; Padding</th>
+                  <th scope="col">Effective FFT (H×W)</th>
+                  <th scope="col">FFT Path</th>
+                  <th scope="col" class="num">M6 <code>numpy</code> (s)</th>
+                  <th scope="col" class="num">M6 <code>native-cpp</code> (s)</th>
+                  <th scope="col" class="num"><code>native-cpp</code> vs <code>numpy</code></th>
+                  <th scope="col" class="num"><code>max_abs_error</code></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><code>256×256×3</code></th>
+                  <td>15×15, pad 0</td>
+                  <td>256×256</td>
+                  <td>Power-of-2 (radix-2)</td>
+                  <td class="num">0.0302</td>
+                  <td class="num">0.0209</td>
+                  <td class="num">1.45× faster</td>
+                  <td class="num">2.20e-14</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>512×512×3</code></th>
+                  <td>17×17, pad 0</td>
+                  <td>512×512</td>
+                  <td>Power-of-2 (radix-2)</td>
+                  <td class="num">0.1600</td>
+                  <td class="num">0.0954</td>
+                  <td class="num">1.68× faster</td>
+                  <td class="num">5.00e-14</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>512×396×3</code></th>
+                  <td>15×15, default pad 14</td>
+                  <td>540×424</td>
+                  <td>Non-pow2 (Bluestein)</td>
+                  <td class="num">0.1454</td>
+                  <td class="num">0.4488</td>
+                  <td class="num">0.32× (NumPy 3.09×)</td>
+                  <td class="num">3.55e-13</td>
+                </tr>
+                <tr>
+                  <th scope="row"><code>512×768×3</code></th>
+                  <td>17×17, default pad 16</td>
+                  <td>544×800</td>
+                  <td>Non-pow2 (Bluestein)</td>
+                  <td class="num">0.2790</td>
+                  <td class="num">0.9106</td>
+                  <td class="num">0.31× (NumPy 3.26×)</td>
+                  <td class="num">5.30e-13</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fine-print">
+            Honest FFT tradeoff: <code>native-cpp</code> beats NumPy by 1.45×–1.68× on unpadded
+            power-of-two grids via radix-2 FFT, while default reflection padding
+            (<code>kernel_size - 1</code> per side) produces non-power-of-two FFT shapes where
+            <code>native-cpp</code> uses Bluestein's algorithm and NumPy's mixed-radix
+            <code>pocketfft</code> remains faster. CUDA (CuPy/cuFFT) is not measured on this
+            host (requires NVIDIA GPU); Metal is not implemented.
+          </p>
+          <!-- BENCHMARK_TABLE_END -->
+        </div>
       </section>
 
       <section aria-labelledby="reproduce">
